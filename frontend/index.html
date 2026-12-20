@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,27 +7,16 @@
 
     <title>Urban Flood Nowcasting System</title>
 
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Chart.js -->
+   <link rel="stylesheet" href="style.css?v=4">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <!-- Leaflet Map CSS -->
-    <link
-        rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    >
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
-    <!-- Leaflet Map JS -->
-    <script
-        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
-    </script>
-
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 
 <body>
-
-    <!-- SIDEBAR -->
 
     <div class="sidebar">
 
@@ -36,32 +24,23 @@
 
         <nav>
             <a href="#dashboard">Dashboard</a>
-
+            <a href="#add-data">Add Monitoring Data</a>
             <a href="#rainfall">Rainfall Monitoring</a>
-
             <a href="#drainage">Drainage Monitoring</a>
-
+            <a href="#trend-analysis">Trend Analysis</a>
             <a href="#map-section">Flood Risk Map</a>
-
             <a href="#alerts">Alerts</a>
-
             <a href="#prediction">Flood Risk Prediction</a>
         </nav>
 
     </div>
 
-
-    <!-- MAIN CONTENT -->
-
     <main class="main-content">
-
-        <!-- HEADER -->
 
         <header class="top-header">
 
             <div>
                 <h1>Urban Flood Dashboard</h1>
-
                 <p>Urban Flood Nowcasting System</p>
             </div>
 
@@ -71,9 +50,6 @@
 
         </header>
 
-
-        <!-- DASHBOARD OVERVIEW -->
-
         <section id="dashboard">
 
             <h2>Dashboard Overview</h2>
@@ -81,65 +57,188 @@
             <div class="dashboard-cards">
 
                 <div class="dashboard-card">
-
                     <p>Monitoring Locations</p>
-
                     <h2 id="locations">0</h2>
-
                 </div>
 
-
                 <div class="dashboard-card">
-
                     <p>Average Rainfall</p>
-
                     <h2 id="rainfall-value">0 mm</h2>
-
                 </div>
 
-
                 <div class="dashboard-card">
-
                     <p>High Risk Areas</p>
-
                     <h2 id="high-risk">0</h2>
-
                 </div>
 
-
                 <div class="dashboard-card">
-
                     <p>Active Alerts</p>
-
                     <h2 id="alerts-count">0</h2>
-
                 </div>
 
             </div>
 
         </section>
 
+        <section id="add-data" class="panel">
 
-        <!-- RAINFALL MONITORING -->
+            <h2>Add Monitoring Data</h2>
+
+            <p class="section-description">
+                Enter new rainfall and drainage readings for a location.
+                The submitted readings will be stored in the database.
+            </p>
+
+            <div class="input-form-section">
+
+                <h3>Rainfall Input</h3>
+
+                <form id="rainfall-form">
+
+                    <div class="form-group">
+                        <label for="rainfall-location">Location</label>
+
+                        <input
+                            type="text"
+                            id="rainfall-location"
+                            name="location"
+                            placeholder="Example: Hyderabad"
+                            maxlength="100"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rainfall-amount">Rainfall (mm)</label>
+
+                        <input
+                            type="number"
+                            id="rainfall-amount"
+                            name="rainfall"
+                            placeholder="Enter rainfall in mm"
+                            min="0"
+                            max="1000"
+                            step="0.1"
+                            required>
+                    </div>
+
+                    <button type="submit" id="rainfall-submit">
+                        Submit Rainfall Data
+                    </button>
+
+                    <p id="rainfall-message"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+
+                </form>
+
+            </div>
+
+            <div class="input-form-section">
+
+                <h3>Drainage Input</h3>
+
+                <form id="drainage-form">
+
+                    <div class="form-group">
+                        <label for="drainage-location">Location</label>
+
+                        <input
+                            type="text"
+                            id="drainage-location"
+                            name="location"
+                            placeholder="Use the same location name as rainfall"
+                            maxlength="100"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="drainage-capacity">
+                            Drainage Capacity (%)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="drainage-capacity"
+                            name="drainage_capacity"
+                            placeholder="Enter capacity from 0 to 100"
+                            min="0"
+                            max="100"
+                            step="0.1"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="drainage-water-level">
+                            Water Level (cm)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="drainage-water-level"
+                            name="water_level"
+                            placeholder="Enter water level in cm"
+                            min="0"
+                            max="1000"
+                            step="0.1"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="drainage-condition">
+                            Drainage Condition
+                        </label>
+
+                        <select
+                            id="drainage-condition"
+                            name="condition"
+                            required>
+
+                            <option value="">
+                                Select drainage condition
+                            </option>
+
+                            <option value="Good">Good</option>
+
+                            <option value="Needs monitoring">
+                                Needs monitoring
+                            </option>
+
+                            <option value="Poor">Poor</option>
+
+                            <option value="Blocked">Blocked</option>
+
+                        </select>
+                    </div>
+
+                    <button type="submit" id="drainage-submit">
+                        Submit Drainage Data
+                    </button>
+
+                    <p id="drainage-message"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
 
         <section id="rainfall" class="panel">
 
             <h2>Rainfall Monitoring</h2>
 
             <p class="section-description">
-                Sample rainfall measurements over time.
+                Rainfall measurements recorded in the monitoring database.
             </p>
 
             <div class="chart-container">
-
                 <canvas id="rainChart"></canvas>
-
             </div>
 
         </section>
-
-
-        <!-- DRAINAGE MONITORING -->
 
         <section id="drainage" class="panel">
 
@@ -150,24 +249,16 @@
                 <table>
 
                     <thead>
-
                         <tr>
                             <th>Location</th>
-
                             <th>Capacity</th>
-
                             <th>Water Level</th>
-
                             <th>Blockage</th>
-
                             <th>Condition</th>
                         </tr>
-
                     </thead>
 
-                    <tbody id="drainage-table">
-
-                    </tbody>
+                    <tbody id="drainage-table"></tbody>
 
                 </table>
 
@@ -175,8 +266,43 @@
 
         </section>
 
+        <section id="trend-analysis" class="panel">
 
-        <!-- FLOOD RISK MAP -->
+            <h2>Rainfall and Drainage Trend Analysis</h2>
+
+            <p class="section-description">
+                Review historical drainage capacity and water-level readings
+                for a selected monitoring location. Missing water-level readings
+                are shown as gaps rather than treated as zero.
+            </p>
+
+            <div class="form-group">
+                <label for="trend-location">Select Monitoring Location</label>
+                <select id="trend-location">
+                    <option value="">Loading locations...</option>
+                </select>
+            </div>
+
+            <div id="trend-summary" class="section-description" role="status" aria-live="polite">
+                Select a location to view its drainage trends.
+            </div>
+
+            <h3>Drainage Capacity Trend (%)</h3>
+            <div class="chart-container">
+                <canvas id="drainageCapacityChart"></canvas>
+            </div>
+
+            <h3>Water Level Trend (cm)</h3>
+            <div class="chart-container">
+                <canvas id="waterLevelChart"></canvas>
+            </div>
+
+            <p class="section-description">
+                These charts describe historical sample readings. They do not
+                represent a validated flood forecast.
+            </p>
+
+        </section>
 
         <section id="map-section" class="panel">
 
@@ -190,103 +316,64 @@
 
         </section>
 
-
-        <!-- ALERT MANAGEMENT -->
-
         <section id="alerts" class="panel alerts-panel">
 
             <div class="alerts-header">
 
                 <div>
-
                     <h2>Alerts Management</h2>
 
                     <p class="section-description">
-                        Monitor and acknowledge flood alerts.
+                        Monitor flood alerts generated by the system.
                     </p>
-
                 </div>
 
-                <span class="alert-count" id="pending-count">
-                    0 Pending
-                </span>
+                <span class="alert-count" id="pending-count">0</span>
 
             </div>
-
-
-            <!-- ALERT SUMMARY -->
 
             <div class="alert-summary">
 
                 <div class="alert-box red-box">
-
                     <h3 id="high-alert-count">0</h3>
-
                     <p>High Priority</p>
-
                 </div>
-
 
                 <div class="alert-box orange-box">
-
                     <h3 id="medium-alert-count">0</h3>
-
                     <p>Medium Priority</p>
-
                 </div>
 
-
                 <div class="alert-box green-box">
-
                     <h3 id="low-alert-count">0</h3>
-
                     <p>Low Priority</p>
-
                 </div>
 
             </div>
-
-
-            <!-- ALERT TABLE -->
 
             <div class="table-container">
 
                 <table>
 
                     <thead>
-
                         <tr>
-
                             <th>Alert ID</th>
-
                             <th>Location</th>
-
                             <th>Message</th>
-
                             <th>Severity</th>
-
                             <th>Time</th>
-
                             <th>Status</th>
-
                             <th>Action</th>
-
                         </tr>
-
                     </thead>
 
-                    <tbody id="alerts-table">
-
-                    </tbody>
+                    <tbody id="alerts-table"></tbody>
 
                 </table>
 
             </div>
 
         </section>
-
-
-        <!-- FLOOD RISK PREDICTION -->
 
         <section id="prediction" class="panel">
 
@@ -296,15 +383,9 @@
                 Risk assessment based on rainfall and drainage conditions.
             </p>
 
-            <div
-                id="prediction-results"
-                class="prediction-grid">
-            </div>
+            <div id="prediction-results" class="prediction-grid"></div>
 
         </section>
-
-
-        <!-- FOOTER -->
 
         <footer>
 
@@ -317,11 +398,7 @@
 
     </main>
 
-
-    <!-- JAVASCRIPT -->
-
-    <script src="script.js"></script>
+    <script src="script.js?v=4"></script>
 
 </body>
-
 </html>
